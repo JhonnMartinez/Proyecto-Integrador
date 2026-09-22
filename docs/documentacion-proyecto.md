@@ -89,6 +89,35 @@ El desarrollo de VetCare se justifica desde tres perspectivas:
   cualquier clínica veterinaria, digitalizando procesos que habitualmente se llevan en
   papel o en hojas de cálculo sueltas.
 
+### ¿A quién beneficia?
+
+- **A los clientes (dueños de las mascotas):** obtienen un historial clínico confiable y
+  siempre disponible de su mascota, además de citas organizadas y control de las vacunas
+  aplicadas y pendientes, sin depender de recordar fechas o guardar papeles.
+- **A los veterinarios:** cuentan con acceso centralizado a diagnósticos, tratamientos y
+  antecedentes de cada mascota, lo que agiliza la consulta y reduce el riesgo de decisiones
+  clínicas tomadas con información incompleta.
+- **A la recepción/administración de la clínica:** disponen de una gestión ordenada de
+  clientes, mascotas y agenda de citas, y de una bitácora de usuarios que respalda la
+  trazabilidad de cada acción realizada en el sistema.
+- **A la clínica veterinaria como negocio:** gana eficiencia operativa, reduce errores por
+  registros duplicados o extraviados, y facilita el control administrativo del servicio que
+  presta.
+- **A los estudiantes desarrolladores:** consolidan, en un proyecto real y acotado, los
+  conocimientos de Base de Datos, Ingeniería de Software y Programación.
+
+### ¿Por qué es importante resolver este problema?
+
+Porque cuando la información clínica de una mascota está dispersa en papel o en hojas de
+cálculo independientes, se pierde trazabilidad: se pueden aplicar tratamientos duplicados,
+omitir una vacuna o pasar por alto una alergia o enfermedad previa, lo que compromete
+directamente el bienestar y la seguridad del animal. Además, esa dispersión dificulta que
+la clínica rinda cuentas sobre la atención prestada, complica el trabajo diario de
+recepción y veterinarios, y afecta la confianza del cliente en el servicio. Resolverlo con
+un sistema de información centralizado no es un caso hipotético: es una necesidad vigente
+en la mayoría de clínicas veterinarias pequeñas y medianas, que hoy siguen operando de
+forma manual.
+
 ## Objetivo general
 
 Diseñar e implementar un sistema de información para la gestión de una clínica veterinaria,
