@@ -39,6 +39,14 @@ veterinario registra la atención, el diagnóstico, el tratamiento y las vacunas
 
 ---
 
+## Resumen
+
+El proyecto VetCare tiene como objetivo diseñar e implementar un sistema de información
+para la gestión integral de una clínica veterinaria, que centralice el registro de clientes
+y sus mascotas, el historial clínico de cada animal, el personal veterinario responsable y
+los catálogos de apoyo (especies, razas y vacunas), integrando en una sola solución los
+aportes de las asignaturas de Base de Datos, Ingeniería de Software y Programación.
+
 ## Introducción
 
 VetCare es un sistema de información diseñado para apoyar la gestión integral de una
