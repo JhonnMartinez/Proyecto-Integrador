@@ -135,18 +135,24 @@ clínicas.
 
 ## Objetivos específicos
 
-1. **Implementar** un módulo de gestión de clientes y mascotas que mantenga actualizada la
-   información de cada dueño y la de las mascotas asociadas a su especie, raza y estado
-   sanitario.
-2. **Desarrollar** un módulo de agenda de citas que organice la programación y el
-   seguimiento del ingreso de cada mascota a la clínica para su atención veterinaria.
-3. **Diseñar** un módulo de historia clínica que centralice el registro de diagnósticos,
-   tratamientos, medicamentos y vacunas aplicados a cada mascota, junto con el veterinario
-   responsable de la atención.
-4. **Administrar** la información del personal veterinario y sus especialidades, de forma
-   que se garantice la asignación correcta de un responsable en cada atención.
-5. **Establecer** un módulo de usuarios y roles que controle el acceso al sistema y
-   garantice la trazabilidad de las acciones del personal mediante una bitácora.
+Cada objetivo se redacta siguiendo la estructura **verbo + qué (resultado a lograr) + cómo
+(medio con el que se logra)**:
+
+1. **Implementar** el módulo de clientes y mascotas (**qué**) mediante formularios de
+   registro, consulta y actualización conectados a la base de datos relacional (**cómo**),
+   que mantengan asociada cada mascota con su dueño, especie y raza.
+2. **Desarrollar** el módulo de agenda de citas (**qué**) mediante un calendario de
+   programación que registre y actualice el estado de cada cita —programada, atendida o
+   cancelada— en la base de datos (**cómo**).
+3. **Diseñar** el módulo de historia clínica (**qué**) mediante formularios de captura
+   enlazados por mascota que registren diagnósticos, tratamientos, medicamentos y vacunas
+   junto con el veterinario responsable (**cómo**).
+4. **Administrar** la información del personal veterinario y sus especialidades (**qué**)
+   mediante un catálogo relacional que permita asignar el responsable adecuado a cada
+   atención o cita (**cómo**).
+5. **Establecer** el módulo de usuarios y roles (**qué**) mediante un mecanismo de
+   autenticación con permisos diferenciados y una bitácora que registre cada acción
+   realizada en el sistema (**cómo**).
 
 ## Lista de requerimientos para una buena gestión
 
