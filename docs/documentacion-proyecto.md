@@ -135,19 +135,18 @@ clínicas.
 
 ## Objetivos específicos
 
-El proyecto contempla el diseño y la implementación de un sistema de escritorio o web que
-permita tener control sobre lo siguiente:
-
-1. **Módulo de clientes y mascotas:** registrar, consultar, actualizar y dar de baja
-   clientes y sus mascotas, asociando cada mascota a su especie, raza y dueño.
-2. **Módulo de citas:** agendar, consultar y gestionar el estado de las citas en las que un
-   cliente deja su mascota en la clínica para atención veterinaria.
-3. **Módulo de historias clínicas:** registrar diagnósticos, tratamientos, medicamentos y
-   vacunas aplicadas a cada mascota, junto con el veterinario responsable.
-4. **Módulo de gestión de personal:** administrar veterinarios y sus especialidades.
-5. **Módulo de usuarios y roles:** administrar los usuarios del sistema, asignando roles de
-   acceso diferenciados y registrando la bitácora de acciones para asegurar la trazabilidad
-   y seguridad del sistema.
+1. **Implementar** un módulo de gestión de clientes y mascotas que mantenga actualizada la
+   información de cada dueño y la de las mascotas asociadas a su especie, raza y estado
+   sanitario.
+2. **Desarrollar** un módulo de agenda de citas que organice la programación y el
+   seguimiento del ingreso de cada mascota a la clínica para su atención veterinaria.
+3. **Diseñar** un módulo de historia clínica que centralice el registro de diagnósticos,
+   tratamientos, medicamentos y vacunas aplicados a cada mascota, junto con el veterinario
+   responsable de la atención.
+4. **Administrar** la información del personal veterinario y sus especialidades, de forma
+   que se garantice la asignación correcta de un responsable en cada atención.
+5. **Establecer** un módulo de usuarios y roles que controle el acceso al sistema y
+   garantice la trazabilidad de las acciones del personal mediante una bitácora.
 
 ## Lista de requerimientos para una buena gestión
 
