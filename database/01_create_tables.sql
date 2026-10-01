@@ -1,5 +1,5 @@
 -- Generado por Oracle SQL Developer Data Modeler 24.3.1.351.0831
---   en:        2026-09-30 23:15:05 COT
+--   en:        2026-09-30 23:24:39 COT
 --   sitio:      Oracle Database 21c
 --   tipo:      Oracle Database 21c
 
@@ -44,7 +44,7 @@ ALTER TABLE Cliente
     ADD CONSTRAINT Cliente_PK PRIMARY KEY ( id_cliente ) ;
 
 ALTER TABLE Cliente 
-    ADD CONSTRAINT "Cliente.num_documento" UNIQUE ( num_documento ) ;
+    ADD CONSTRAINT Cliente_num_documento UNIQUE ( num_documento ) ;
 
 CREATE TABLE espec_veterinario 
     ( 
@@ -150,7 +150,7 @@ CREATE TABLE tmascota
 ;
 
 ALTER TABLE tmascota 
-    ADD CONSTRAINT tmascotal_PK PRIMARY KEY ( id_mascota ) ;
+    ADD CONSTRAINT tmascota_PK PRIMARY KEY ( id_mascota ) ;
 
 CREATE TABLE tMascota_vacuna 
     ( 
@@ -257,12 +257,12 @@ CREATE TABLE tveterinario
      email_veteri     VARCHAR2 (100) , 
      direcci_veteri   VARCHAR2 (100) , 
      idespec_veteri   INTEGER  NOT NULL , 
-     Tuser_iduser     INTEGER 
+     iduser           INTEGER 
     ) 
 ;
 CREATE UNIQUE INDEX tveterinario__IDX ON tveterinario 
     ( 
-     Tuser_iduser ASC 
+     iduser ASC 
     ) 
 ;
 
@@ -283,7 +283,7 @@ ALTER TABLE Vacuna
 ALTER TABLE tveterinario 
     ADD CONSTRAINT Accede FOREIGN KEY 
     ( 
-     Tuser_iduser
+     iduser
     ) 
     REFERENCES Tuser 
     ( 
