@@ -1,5 +1,5 @@
 -- Generado por Oracle SQL Developer Data Modeler 24.3.1.351.0831
---   en:        2026-09-30 23:24:39 COT
+--   en:        2026-09-30 23:35:16 COT
 --   sitio:      Oracle Database 21c
 --   tipo:      Oracle Database 21c
 
@@ -76,8 +76,7 @@ CREATE TABLE tdetalle_historia
      descrdeta_historia VARCHAR2 (300) , 
      id_histoclinica    INTEGER  NOT NULL , 
      id_veteri          INTEGER  NOT NULL , 
-     id_cita            INTEGER  NOT NULL , 
-     cita_id_cita       INTEGER  NOT NULL 
+     id_cita            INTEGER  NOT NULL 
     ) 
 ;
 
@@ -86,12 +85,11 @@ ALTER TABLE tdetalle_historia
 
 CREATE TABLE tdiagnostico 
     ( 
-     id_diagnostico   INTEGER  NOT NULL , 
-     fecha_diagnos    DATE  NOT NULL , 
-     descr_diagnos    VARCHAR2 (500)  NOT NULL , 
-     id_detahistoria  INTEGER  NOT NULL , 
-     id_enfermedad    INTEGER  NOT NULL , 
-     id_detahistoria1 INTEGER  NOT NULL 
+     id_diagnostico  INTEGER  NOT NULL , 
+     fecha_diagnos   DATE  NOT NULL , 
+     descr_diagnos   VARCHAR2 (500)  NOT NULL , 
+     id_detahistoria INTEGER  NOT NULL , 
+     id_enfermedad   INTEGER  NOT NULL 
     ) 
 ;
 
@@ -216,27 +214,21 @@ ALTER TABLE tRol
 
 CREATE TABLE Tuser 
     ( 
-     iduser                 INTEGER  NOT NULL , 
-     nomuser                VARCHAR2 (50)  NOT NULL , 
-     apelluser              VARCHAR2 (50)  NOT NULL , 
-     fecha_naci             DATE  NOT NULL , 
-     edad_user              INTEGER  NOT NULL , 
-     idrol                  INTEGER  NOT NULL , 
-     estado                 VARCHAR2 (10)  NOT NULL , 
-     password               VARCHAR2 (100)  NOT NULL , 
-     username               VARCHAR2 (50)  NOT NULL , 
-     tveterinario_id_veteri INTEGER 
+     iduser     INTEGER  NOT NULL , 
+     nomuser    VARCHAR2 (50)  NOT NULL , 
+     apelluser  VARCHAR2 (50)  NOT NULL , 
+     fecha_naci DATE  NOT NULL , 
+     edad_user  INTEGER  NOT NULL , 
+     idrol      INTEGER  NOT NULL , 
+     estado     VARCHAR2 (10)  NOT NULL , 
+     password   VARCHAR2 (100)  NOT NULL , 
+     username   VARCHAR2 (50)  NOT NULL 
     ) 
 ;
 
 ALTER TABLE Tuser 
     ADD 
     CHECK (estado IN ('ACTIVO', 'INACTIVO')) 
-;
-CREATE UNIQUE INDEX Tuser__IDX ON Tuser 
-    ( 
-     tveterinario_id_veteri ASC 
-    ) 
 ;
 
 ALTER TABLE Tuser 
@@ -288,17 +280,6 @@ ALTER TABLE tveterinario
     REFERENCES Tuser 
     ( 
      iduser
-    ) 
-;
-
-ALTER TABLE Tuser 
-    ADD CONSTRAINT Accedev1 FOREIGN KEY 
-    ( 
-     tveterinario_id_veteri
-    ) 
-    REFERENCES tveterinario 
-    ( 
-     id_veteri
     ) 
 ;
 
@@ -438,17 +419,6 @@ ALTER TABLE tdetalle_historia
     ADD CONSTRAINT Origina FOREIGN KEY 
     ( 
      id_cita
-    ) 
-    REFERENCES cita 
-    ( 
-     id_cita
-    ) 
-;
-
-ALTER TABLE tdetalle_historia 
-    ADD CONSTRAINT Originav1 FOREIGN KEY 
-    ( 
-     cita_id_cita
     ) 
     REFERENCES cita 
     ( 
@@ -765,8 +735,8 @@ END;
 -- Informe de Resumen de Oracle SQL Developer Data Modeler: 
 -- 
 -- CREATE TABLE                            18
--- CREATE INDEX                             3
--- ALTER TABLE                             44
+-- CREATE INDEX                             2
+-- ALTER TABLE                             42
 -- CREATE VIEW                              0
 -- ALTER VIEW                               0
 -- CREATE PACKAGE                           0
