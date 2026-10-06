@@ -1,7 +1,7 @@
 -- Generado por Oracle SQL Developer Data Modeler 24.3.1.351.0831
---   en:        2026-09-30 23:35:16 COT
---   sitio:      Oracle Database 21c
---   tipo:      Oracle Database 21c
+--   en:        2026-10-05 21:43:57 COT
+--   sitio:      Oracle Database 11g
+--   tipo:      Oracle Database 11g
 
 
 
@@ -702,6 +702,20 @@ BEGIN
 END;
 /
 
+CREATE SEQUENCE tuser_iduser_SEQ 
+START WITH 1 
+    NOCACHE 
+    ORDER ;
+
+CREATE OR REPLACE TRIGGER tuser_iduser_TRG 
+BEFORE INSERT ON Tuser 
+FOR EACH ROW 
+WHEN (NEW.iduser IS NULL) 
+BEGIN 
+    :NEW.iduser := tuser_iduser_SEQ.NEXTVAL; 
+END;
+/
+
 CREATE SEQUENCE tveterinario_id_veteri_SEQ 
 START WITH 1 
     NOCACHE 
@@ -743,7 +757,7 @@ END;
 -- CREATE PACKAGE BODY                      0
 -- CREATE PROCEDURE                         0
 -- CREATE FUNCTION                          0
--- CREATE TRIGGER                          17
+-- CREATE TRIGGER                          18
 -- ALTER TRIGGER                            0
 -- CREATE COLLECTION TYPE                   0
 -- CREATE STRUCTURED TYPE                   0
@@ -756,7 +770,7 @@ END;
 -- CREATE DISK GROUP                        0
 -- CREATE ROLE                              0
 -- CREATE ROLLBACK SEGMENT                  0
--- CREATE SEQUENCE                         17
+-- CREATE SEQUENCE                         18
 -- CREATE MATERIALIZED VIEW                 0
 -- CREATE MATERIALIZED VIEW LOG             0
 -- CREATE SYNONYM                           0
