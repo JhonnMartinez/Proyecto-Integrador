@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="co.edu.uniajc.vetcare.controlador.LoginController"
+      alignment="CENTER" spacing="10" prefWidth="380">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <Label text="VetCare" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2e7d32;"/>
+    <Label text="Clínica Veterinaria Los Almendogs" style="-fx-font-size: 13px; -fx-text-fill: #555555;"/>
+    <Separator>
+        <VBox.margin>
+            <Insets top="10" bottom="10"/>
+        </VBox.margin>
+    </Separator>
+
+    <Label text="Usuario" maxWidth="Infinity"/>
+    <TextField fx:id="txtUsuario" promptText="Ingrese su usuario"/>
+
+    <Label text="Contraseña" maxWidth="Infinity"/>
+    <PasswordField fx:id="txtPassword" promptText="Ingrese su contraseña"/>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true" style="-fx-text-fill: #c62828;"/>
+
+    <Button text="Ingresar" defaultButton="true" maxWidth="Infinity" onAction="#onIngresar"
+            style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold;"/>
+</VBox>

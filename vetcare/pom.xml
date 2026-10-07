@@ -69,7 +69,7 @@
                     <execution>
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>co.edu.uniajc.vetcare/co.edu.uniajc.vetcare.HelloApplication</mainClass>
+                            <mainClass>co.edu.uniajc.vetcare/co.edu.uniajc.vetcare.VetCareApp</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
