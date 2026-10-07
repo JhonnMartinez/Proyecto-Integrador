@@ -11,6 +11,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
 
 public class MainController {
 
@@ -19,6 +20,9 @@ public class MainController {
 
     @FXML
     private Label lblContenido;
+
+    @FXML
+    private StackPane contenedor;
 
     @FXML
     private Button btnClientes;
@@ -78,6 +82,10 @@ public class MainController {
     private void onMenu(ActionEvent event) {
         Button boton = (Button) event.getSource();
         lblContenido.setText("Módulo \"" + boton.getText() + "\" en construcción");
+    }
+    @FXML
+    private void onCatalogos() {
+        contenedor.getChildren().setAll(Navegacion.cargarVista("especies-view.fxml"));
     }
 
     @FXML

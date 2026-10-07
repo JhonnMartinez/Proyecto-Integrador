@@ -27,18 +27,20 @@ public final class Navegacion {
         cambiarVista("main-view.fxml", "VetCare - Clínica Veterinaria Los Almendogs", true);
     }
 
-    private static void cambiarVista(String fxml, String titulo, boolean redimensionable) {
+    public static Parent cargarVista(String fxml) {
         try {
-            FXMLLoader loader = new FXMLLoader(VetCareApp.class.getResource("vista/" + fxml));
-            Parent root = loader.load();
-            stage.setScene(new Scene(root));
-            stage.setTitle(titulo);
-            stage.setResizable(redimensionable);
-            stage.sizeToScene();
-            stage.centerOnScreen();
-            stage.show();
+            return FXMLLoader.load(VetCareApp.class.getResource("vista/" + fxml));
         } catch (IOException e) {
             throw new UncheckedIOException("No se pudo cargar la vista " + fxml, e);
         }
+    }
+
+    private static void cambiarVista(String fxml, String titulo, boolean redimensionable) {
+        stage.setScene(new Scene(cargarVista(fxml)));
+        stage.setTitle(titulo);
+        stage.setResizable(redimensionable);
+        stage.sizeToScene();
+        stage.centerOnScreen();
+        stage.show();
     }
 }
