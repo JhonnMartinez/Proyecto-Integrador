@@ -1,0 +1,94 @@
+package co.edu.uniajc.vetcare.controlador;
+
+import co.edu.uniajc.vetcare.modelo.Rol;
+import co.edu.uniajc.vetcare.modelo.Usuario;
+import co.edu.uniajc.vetcare.servicio.AuthService;
+import co.edu.uniajc.vetcare.servicio.ServicioException;
+import co.edu.uniajc.vetcare.util.Navegacion;
+import co.edu.uniajc.vetcare.util.Sesion;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+
+public class MainController {
+
+    @FXML
+    private Label lblUsuario;
+
+    @FXML
+    private Label lblContenido;
+
+    @FXML
+    private Button btnClientes;
+
+    @FXML
+    private Button btnMascotas;
+
+    @FXML
+    private Button btnCitas;
+
+    @FXML
+    private Button btnHistorias;
+
+    @FXML
+    private Button btnVacunas;
+
+    @FXML
+    private Button btnVeterinarios;
+
+    @FXML
+    private Button btnCatalogos;
+
+    @FXML
+    private Button btnUsuarios;
+
+    @FXML
+    private Button btnBitacora;
+
+    private final AuthService authService = new AuthService();
+
+    @FXML
+    private void initialize() {
+        Usuario usuario = Sesion.getUsuarioActual();
+        lblUsuario.setText(usuario.getNombreCompleto() + "  |  " + usuario.getRol().getNombre());
+
+        boolean admin = usuario.tieneRol(Rol.ADMINISTRADOR);
+        boolean veterinario = usuario.tieneRol(Rol.VETERINARIO);
+        boolean recepcionista = usuario.tieneRol(Rol.RECEPCIONISTA);
+
+        mostrar(btnClientes, recepcionista);
+        mostrar(btnMascotas, recepcionista);
+        mostrar(btnCitas, recepcionista || veterinario);
+        mostrar(btnHistorias, veterinario);
+        mostrar(btnVacunas, veterinario);
+        mostrar(btnVeterinarios, admin);
+        mostrar(btnCatalogos, admin);
+        mostrar(btnUsuarios, admin);
+        mostrar(btnBitacora, admin);
+    }
+
+    private void mostrar(Button boton, boolean visible) {
+        boton.setVisible(visible);
+        boton.setManaged(visible);
+    }
+
+    @FXML
+    private void onMenu(ActionEvent event) {
+        Button boton = (Button) event.getSource();
+        lblContenido.setText("Módulo \"" + boton.getText() + "\" en construcción");
+    }
+
+    @FXML
+    private void onCerrarSesion() {
+        try {
+            authService.logout();
+        } catch (ServicioException e) {
+            Alert alerta = new Alert(Alert.AlertType.WARNING, e.getMessage());
+            alerta.setHeaderText(null);
+            alerta.showAndWait();
+        }
+        Navegacion.mostrarLogin();
+    }
+}

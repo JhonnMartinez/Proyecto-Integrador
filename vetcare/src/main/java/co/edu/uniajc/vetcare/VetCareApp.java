@@ -1,20 +1,28 @@
 package co.edu.uniajc.vetcare;
 
-import java.io.IOException;
+import co.edu.uniajc.vetcare.servicio.AuthService;
+import co.edu.uniajc.vetcare.servicio.ServicioException;
+import co.edu.uniajc.vetcare.util.Navegacion;
+import co.edu.uniajc.vetcare.util.Sesion;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class VetCareApp extends Application {
 
     @Override
-    public void start(Stage stage) throws IOException {
-        FXMLLoader loader = new FXMLLoader(VetCareApp.class.getResource("vista/login-view.fxml"));
-        Scene scene = new Scene(loader.load());
-        stage.setTitle("VetCare - Iniciar sesión");
-        stage.setScene(scene);
-        stage.setResizable(false);
-        stage.show();
+    public void start(Stage stage) {
+        Navegacion.setStage(stage);
+        Navegacion.mostrarLogin();
+    }
+
+    @Override
+    public void stop() {
+        if (Sesion.haySesion()) {
+            try {
+                new AuthService().logout();
+            } catch (ServicioException e) {
+                System.err.println(e.getMessage());
+            }
+        }
     }
 }
