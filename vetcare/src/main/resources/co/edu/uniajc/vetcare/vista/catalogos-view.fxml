@@ -15,5 +15,11 @@
         <Tab text="Vacunas">
             <fx:include source="vacunas-view.fxml"/>
         </Tab>
+        <Tab text="Enfermedades">
+            <fx:include source="enfermedades-view.fxml"/>
+        </Tab>
+        <Tab text="Especialidades">
+            <fx:include source="especialidades-view.fxml"/>
+        </Tab>
     </tabs>
 </TabPane>
