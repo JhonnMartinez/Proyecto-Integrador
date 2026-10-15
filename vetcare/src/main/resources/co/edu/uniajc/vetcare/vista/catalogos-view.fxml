@@ -12,5 +12,8 @@
         <Tab text="Razas">
             <fx:include source="razas-view.fxml"/>
         </Tab>
+        <Tab text="Vacunas">
+            <fx:include source="vacunas-view.fxml"/>
+        </Tab>
     </tabs>
 </TabPane>
