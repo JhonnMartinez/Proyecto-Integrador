@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<TabPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+         tabClosingPolicy="UNAVAILABLE">
+    <tabs>
+        <Tab text="Especies">
+            <fx:include source="especies-view.fxml"/>
+        </Tab>
+        <Tab text="Razas">
+            <fx:include source="razas-view.fxml"/>
+        </Tab>
+    </tabs>
+</TabPane>
