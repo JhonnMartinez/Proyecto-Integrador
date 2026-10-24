@@ -1,0 +1,32 @@
+@startuml AD05_agendar_cita
+!include estilo.iuml
+title AD-05 Agendar cita
+
+|Recepcionista|
+start
+:Seleccionar "Citas" en el menú;
+:Presionar "Nueva cita";
+repeat
+  :Buscar cliente y seleccionar mascota;
+  :Seleccionar veterinario;
+  :Indicar fecha, hora y motivo;
+  :Presionar "Agendar";
+  |Sistema|
+  if (¿Datos completos?) then (no)
+    :Mostrar "Complete los\ncampos obligatorios";
+  elseif (¿Fecha y hora futuras?) then (no)
+    :Mostrar "No se puede agendar\nen una fecha pasada";
+  elseif (¿Veterinario disponible\nen ese horario?) then (no)
+    :Mostrar "El veterinario ya tiene\nuna cita en ese horario";
+  else (sí)
+    :Guardar cita en estado PROGRAMADA;
+    :Registrar en bitácora "Agendó la cita ...";
+    :Mostrar confirmación;
+  endif
+  |Recepcionista|
+repeat while (¿Cita agendada?) is (no)
+-> sí;
+:Informar al cliente fecha, hora
+y veterinario asignado;
+stop
+@enduml

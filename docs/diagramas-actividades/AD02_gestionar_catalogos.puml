@@ -1,0 +1,49 @@
+@startuml AD02_gestionar_catalogos
+!include estilo.iuml
+title AD-02 Gestionar catálogos (especies, razas, vacunas, enfermedades, especialidades)
+
+|Administrador|
+start
+:Seleccionar "Catálogos" en el menú;
+|Sistema|
+:Mostrar pestañas de catálogos;
+|Administrador|
+:Elegir pestaña del catálogo;
+|Sistema|
+:Consultar y listar registros;
+|Administrador|
+:Elegir acción:
+- "Nuevo" y diligenciar datos, o
+- seleccionar un registro y editarlo, o
+- seleccionar un registro y "Eliminar"
+  (confirmando en el diálogo);
+|Sistema|
+switch (Acción)
+case (Guardar nuevo)
+  if (¿Datos obligatorios completos\ny dentro del tamaño permitido?) then (no)
+    :Mostrar mensaje\nde validación;
+  elseif (¿Ya existe un registro\ncon ese nombre?) then (sí)
+    :Mostrar "Ya existe...";
+  else (no)
+    :Insertar registro\n(ID por secuencia);
+    :Registrar en bitácora "Creó ...";
+  endif
+case (Guardar cambios)
+  if (¿Datos válidos y\nsin duplicado?) then (sí)
+    :Actualizar registro;
+    :Registrar en bitácora\n"Modificó ...";
+  else (no)
+    :Mostrar mensaje\nde validación;
+  endif
+case (Eliminar)
+  if (¿Tiene registros asociados?\n(razas, mascotas, diagnósticos...)) then (sí)
+    :Rechazar: "No se puede eliminar\nporque tiene ... registrados";
+  else (no)
+    :Eliminar registro;
+    :Registrar en bitácora\n"Eliminó ...";
+  endif
+endswitch
+:Actualizar la tabla y mostrar el resultado;
+|Administrador|
+stop
+@enduml

@@ -1,0 +1,63 @@
+@startuml AD07_atencion_veterinaria
+!include estilo.iuml
+title AD-07 Atender consulta y registrar historia clínica
+
+|Veterinario|
+start
+:Consultar sus citas del día;
+|Sistema|
+:Listar citas EN_ATENCION
+asignadas al veterinario;
+|Veterinario|
+:Seleccionar cita;
+|Sistema|
+:Abrir historia clínica de la mascota
+(antecedentes, diagnósticos,
+tratamientos y vacunas previas);
+|Veterinario|
+:Examinar a la mascota;
+:Registrar detalle de la consulta
+(fecha y observaciones);
+|Sistema|
+:Guardar detalle de historia
+vinculado a la cita y al veterinario;
+|Veterinario|
+if (¿Hay diagnóstico?) then (sí)
+  :Seleccionar enfermedad
+  y describir el diagnóstico;
+  |Sistema|
+  :Guardar diagnóstico;
+  |Veterinario|
+  if (¿Requiere tratamiento?) then (sí)
+    :Registrar tratamiento
+    (fechas y descripción);
+    |Sistema|
+    :Guardar tratamiento;
+    |Veterinario|
+    while (¿Agregar medicamento?) is (sí)
+      :Registrar medicamento y dosis;
+      |Sistema|
+      :Guardar medicamento del tratamiento;
+      |Veterinario|
+    endwhile (no)
+  else (no)
+  endif
+else (no)
+endif
+if (¿Se aplicó vacuna?) then (sí)
+  :Seleccionar vacuna e indicar
+  fecha de aplicación y próxima dosis;
+  |Sistema|
+  :Guardar vacuna aplicada a la mascota;
+  |Veterinario|
+else (no)
+endif
+:Finalizar consulta;
+|Sistema|
+:Cambiar estado de la cita a ATENDIDA;
+:Actualizar fecha de última revisión
+de la historia clínica;
+:Registrar en bitácora "Atendió la cita ...";
+|Veterinario|
+stop
+@enduml

@@ -1,0 +1,45 @@
+@startuml AD06_gestionar_estado_cita
+!include estilo.iuml
+title AD-06 Confirmar, cancelar y registrar llegada (check-in) de citas
+
+|Recepcionista|
+start
+:Consultar la agenda de citas;
+|Sistema|
+:Listar citas con mascota,
+veterinario, fecha y estado;
+|Recepcionista|
+:Seleccionar cita y elegir acción:
+- "Confirmar" (tras contactar al cliente)
+- "Cancelar"
+- "Registrar llegada" (el día de la cita);
+|Sistema|
+switch (Acción)
+case (Confirmar)
+  if (¿Estado PROGRAMADA?) then (sí)
+    :Cambiar estado\na CONFIRMADA;
+    :Registrar en bitácora;
+  else (no)
+    :Rechazar acción;
+  endif
+case (Cancelar)
+  if (¿Estado ATENDIDA o\nEN_ATENCION?) then (sí)
+    :Rechazar cancelación;
+  else (no)
+    :Cambiar estado\na CANCELADA;
+    :Registrar en bitácora;
+  endif
+case (Registrar llegada)
+  if (¿PROGRAMADA o CONFIRMADA\ny es para hoy?) then (sí)
+    :Cambiar estado\na EN_ATENCION;
+    :Registrar en bitácora;
+    :Mostrar la cita en la
+    agenda del veterinario;
+  else (no)
+    :Rechazar acción;
+  endif
+endswitch
+:Actualizar la agenda;
+|Recepcionista|
+stop
+@enduml

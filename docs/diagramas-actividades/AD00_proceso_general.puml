@@ -1,0 +1,45 @@
+@startuml AD00_proceso_general
+!include estilo.iuml
+title AD-00 Proceso general de atención en la clínica
+
+|Cliente|
+start
+:Solicitar cita para su mascota;
+|Recepcionista|
+if (¿Cliente y mascota registrados?) then (no)
+  :Registrar cliente y mascota;
+else (sí)
+endif
+:Agendar cita con un veterinario;
+:Confirmar cita con el cliente;
+|Cliente|
+if (¿Asiste a la cita?) then (no)
+  |Recepcionista|
+  :Cancelar la cita;
+  stop
+else (sí)
+  :Llegar a la clínica con la mascota;
+endif
+|Recepcionista|
+:Registrar la llegada (check-in);
+|Veterinario|
+:Consultar historia clínica de la mascota;
+:Examinar a la mascota;
+:Registrar detalle de la consulta;
+if (¿Hay diagnóstico?) then (sí)
+  :Registrar diagnóstico;
+  if (¿Requiere tratamiento?) then (sí)
+    :Registrar tratamiento y medicamentos;
+  else (no)
+  endif
+else (no)
+endif
+if (¿Se aplica vacuna?) then (sí)
+  :Registrar vacuna y próxima dosis;
+else (no)
+endif
+:Finalizar la consulta (cita ATENDIDA);
+|Cliente|
+:Recibir indicaciones y retirarse;
+stop
+@enduml

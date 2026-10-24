@@ -1,0 +1,49 @@
+@startuml AD04_registrar_cliente_mascota
+!include estilo.iuml
+title AD-04 Registrar cliente y mascota
+
+|Recepcionista|
+start
+:Atender al cliente;
+:Buscar cliente por número de documento;
+|Sistema|
+if (¿Cliente registrado?) then (sí)
+  :Mostrar datos del cliente
+  y sus mascotas;
+else (no)
+  repeat
+    |Recepcionista|
+    :Diligenciar datos del cliente
+    (documento, nombres, teléfono,
+    email, dirección) y "Guardar";
+    |Sistema|
+    :Validar datos y que el
+    documento no esté repetido;
+  repeat while (¿Datos válidos?) is (no: mostrar mensaje)
+  -> sí;
+  :Guardar cliente;
+  :Registrar en bitácora "Creó el cliente ...";
+endif
+|Recepcionista|
+if (¿Registrar nueva mascota?) then (sí)
+  :Diligenciar nombre, sexo,
+  fecha de nacimiento y estado sanitario;
+  :Seleccionar especie;
+  |Sistema|
+  :Cargar razas de la especie seleccionada;
+  repeat
+    |Recepcionista|
+    :Seleccionar raza y presionar "Guardar";
+    |Sistema|
+    :Validar datos de la mascota;
+  repeat while (¿Datos válidos?) is (no: mostrar mensaje)
+  -> sí;
+  :Guardar mascota asociada al cliente;
+  :Crear historia clínica de la mascota;
+  :Registrar en bitácora "Registró la mascota ...";
+  :Mostrar confirmación;
+else (no)
+endif
+|Recepcionista|
+stop
+@enduml

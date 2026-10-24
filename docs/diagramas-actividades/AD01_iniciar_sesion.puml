@@ -1,0 +1,49 @@
+@startuml AD01_iniciar_sesion
+!include estilo.iuml
+title AD-01 Iniciar sesión
+
+|Usuario|
+start
+:Abrir la aplicación VetCare;
+|Sistema|
+:Mostrar pantalla de inicio de sesión;
+repeat
+  |Usuario|
+  :Ingresar usuario y contraseña;
+  :Presionar "Ingresar";
+  |Sistema|
+  if (¿Campos completos?) then (no)
+    :Mostrar "Ingrese el usuario\ny la contraseña";
+  elseif (¿Usuario existe?) then (no)
+    :Mostrar "Usuario o\ncontraseña incorrectos";
+  elseif (¿La contraseña coincide\ncon el hash PBKDF2 guardado?) then (no)
+    :Registrar en bitácora
+    "Intento de inicio de sesión fallido";
+    :Mostrar "Usuario o\ncontraseña incorrectos";
+  elseif (¿Usuario ACTIVO?) then (no)
+    :Registrar en bitácora
+    "Intento de usuario inactivo";
+    :Mostrar "El usuario está inactivo";
+  else (sí)
+    :Iniciar sesión (guardar usuario actual);
+    :Registrar en bitácora "Inicio de sesión";
+  endif
+repeat while (¿Acceso concedido?) is (no)
+-> sí;
+:Abrir menú principal;
+switch (Rol del usuario)
+case (ADMINISTRADOR)
+  :Mostrar: Veterinarios, Catálogos,\nUsuarios, Bitácora;
+case (VETERINARIO)
+  :Mostrar: Citas, Historias\nclínicas, Vacunas;
+case (RECEPCIONISTA)
+  :Mostrar: Clientes,\nMascotas, Citas;
+endswitch
+|Usuario|
+:Trabajar en los módulos permitidos;
+:Cerrar sesión o cerrar la ventana;
+|Sistema|
+:Registrar en bitácora "Cierre de sesión";
+:Volver a la pantalla de inicio de sesión;
+stop
+@enduml

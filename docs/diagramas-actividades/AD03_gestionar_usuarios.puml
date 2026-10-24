@@ -1,0 +1,51 @@
+@startuml AD03_gestionar_usuarios
+!include estilo.iuml
+title AD-03 Gestionar usuarios del sistema
+
+|Administrador|
+start
+:Seleccionar "Usuarios" en el menú;
+|Sistema|
+:Listar usuarios con su rol y estado;
+|Administrador|
+:Elegir acción:
+- "Nuevo": ingresar nombre, apellido, fecha de
+  nacimiento, username, contraseña y rol
+- seleccionar un usuario y editar sus datos o rol
+- seleccionar un usuario y "Activar/Inactivar";
+|Sistema|
+switch (Acción)
+case (Crear)
+  if (¿Datos completos y válidos?) then (no)
+    :Mostrar mensaje\nde validación;
+  elseif (¿Username ya existe?) then (sí)
+    :Mostrar "El usuario\nya existe";
+  else (no)
+    :Cifrar contraseña\n(PBKDF2 + sal);
+    :Guardar usuario\ncon estado ACTIVO;
+    :Registrar en bitácora\n"Creó el usuario ...";
+  endif
+case (Modificar)
+  if (¿Datos válidos?) then (sí)
+    :Actualizar usuario;
+    :Registrar en bitácora\n"Modificó el usuario ...";
+  else (no)
+    :Mostrar mensaje\nde validación;
+  endif
+case (Activar / Inactivar)
+  if (¿Es el usuario con\nla sesión abierta?) then (sí)
+    :Rechazar: no puede\ninactivarse a sí mismo;
+  else (no)
+    :Cambiar estado\nACTIVO <-> INACTIVO;
+    :Registrar en bitácora\nel cambio de estado;
+  endif
+endswitch
+:Actualizar la tabla y mostrar el resultado;
+note right
+  Los usuarios no se eliminan:
+  se inactivan para conservar
+  la trazabilidad de la bitácora
+end note
+|Administrador|
+stop
+@enduml
