@@ -1,5 +1,19 @@
 @startuml AD05_agendar_cita
-!include estilo.iuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #2E7D32
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #F1F8E9
+skinparam ActivityDiamondBorderColor #2E7D32
+skinparam ArrowColor #333333
+skinparam SwimlaneBorderColor #9E9E9E
+skinparam SwimlaneTitleFontStyle bold
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #BDB76B
+skinparam TitleFontSize 15
+skinparam TitleFontStyle bold
 title AD-05 Agendar cita
 
 |Recepcionista|
