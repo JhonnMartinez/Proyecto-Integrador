@@ -1,0 +1,238 @@
+@startuml DC01_modelo_dominio
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #2E7D32
+skinparam ClassBorderThickness 1.2
+skinparam ClassBackgroundColor<<implementada>> #DCEDC8
+skinparam ArrowColor #333333
+skinparam PackageBorderColor #9E9E9E
+skinparam PackageFontStyle bold
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #BDB76B
+skinparam TitleFontSize 15
+skinparam TitleFontStyle bold
+skinparam nodesep 40
+skinparam ranksep 50
+hide empty methods
+title DC-01 Diagrama de clases del dominio – VetCare
+
+package "Seguridad" {
+  class Rol <<implementada>> {
+    + {static} ADMINISTRADOR : String
+    + {static} VETERINARIO : String
+    + {static} RECEPCIONISTA : String
+    - idRol : int
+    - nombre : String
+    - descripcion : String
+  }
+
+  class Usuario <<implementada>> {
+    - idUsuario : int
+    - nombre : String
+    - apellido : String
+    - fechaNacimiento : LocalDate
+    - username : String
+    - passwordHash : String
+    - estado : String
+    - rol : Rol
+    + getEdad() : int
+    + isActivo() : boolean
+    + tieneRol(nombreRol : String) : boolean
+    + getNombreCompleto() : String
+  }
+
+  class Bitacora {
+    - idBitacora : int
+    - descripcion : String
+    - fechaAccion : LocalDateTime
+    - usuario : Usuario
+  }
+}
+
+package "Personal veterinario" {
+  class Especialidad <<implementada>> {
+    - idEspecialidad : int
+    - nombre : String
+    - descripcion : String
+  }
+
+  class Veterinario {
+    - idVeterinario : int
+    - nombre : String
+    - apellido : String
+    - fechaNacimiento : LocalDate
+    - genero : String
+    - telefono : long
+    - email : String
+    - direccion : String
+    - especialidad : Especialidad
+    - usuario : Usuario
+    + getEdad() : int
+    + getNombreCompleto() : String
+  }
+}
+
+package "Clientes y mascotas" {
+  class Cliente {
+    - idCliente : int
+    - numDocumento : long
+    - nombre : String
+    - apellido : String
+    - telefono : long
+    - email : String
+    - direccion : String
+    + getNombreCompleto() : String
+  }
+
+  class Especie <<implementada>> {
+    - idEspecie : int
+    - nombre : String
+  }
+
+  class Raza <<implementada>> {
+    - idRaza : int
+    - nombre : String
+    - especie : Especie
+  }
+
+  class Mascota {
+    - idMascota : int
+    - nombre : String
+    - sexo : String
+    - fechaNacimiento : LocalDate
+    - estadoSanitario : String
+    - cliente : Cliente
+    - raza : Raza
+    + getEdad() : int
+  }
+}
+
+package "Citas" {
+  class Cita {
+    - idCita : int
+    - fechaHora : LocalDateTime
+    - motivo : String
+    - estado : String
+    - mascota : Mascota
+    - veterinario : Veterinario
+  }
+}
+
+package "Atención clínica" {
+  class HistoriaClinica {
+    - idHistoria : int
+    - fechaInicio : LocalDate
+    - fechaUltimaAtencion : LocalDate
+    - mascota : Mascota
+    - detalles : List<DetalleHistoria>
+  }
+
+  class DetalleHistoria {
+    - idDetalle : int
+    - fecha : LocalDate
+    - descripcion : String
+    - historia : HistoriaClinica
+    - veterinario : Veterinario
+    - cita : Cita
+    - diagnosticos : List<Diagnostico>
+  }
+
+  class Enfermedad <<implementada>> {
+    - idEnfermedad : int
+    - nombre : String
+    - descripcion : String
+  }
+
+  class Diagnostico {
+    - idDiagnostico : int
+    - fecha : LocalDate
+    - descripcion : String
+    - detalle : DetalleHistoria
+    - enfermedad : Enfermedad
+    - tratamientos : List<Tratamiento>
+  }
+
+  class Tratamiento {
+    - idTratamiento : int
+    - fechaInicio : LocalDate
+    - fechaFin : LocalDate
+    - descripcion : String
+    - diagnostico : Diagnostico
+    - medicamentos : List<Medicamento>
+  }
+
+  class Medicamento {
+    - idMedicamento : int
+    - nombre : String
+    - descripcion : String
+    - dosis : String
+    - tratamiento : Tratamiento
+  }
+}
+
+package "Vacunación" {
+  class Vacuna <<implementada>> {
+    - idVacuna : int
+    - nombre : String
+    - descripcion : String
+  }
+
+  class AplicacionVacuna {
+    - idAplicacion : int
+    - fechaAplicacion : LocalDate
+    - proximaDosis : LocalDate
+    - mascota : Mascota
+    - vacuna : Vacuna
+    - veterinario : Veterinario
+  }
+}
+
+' --- Seguridad
+Rol "1" <-- "0..*" Usuario : tiene >
+Usuario "1" <-- "0..*" Bitacora : registra la acción de >
+Usuario "0..1" <-- "0..1" Veterinario : accede con >
+Especialidad "1" <-- "0..*" Veterinario : tiene >
+
+' --- Clientes y mascotas
+Cliente "1" <-- "0..*" Mascota : pertenece a >
+Especie "1" <-- "0..*" Raza : pertenece a >
+Raza "1" <-- "0..*" Mascota : es de >
+
+' --- Citas
+Mascota "1" <-- "0..*" Cita : para >
+Veterinario "1" <-- "0..*" Cita : atiende >
+
+' --- Atención clínica
+Mascota "1" *-- "1" HistoriaClinica : tiene >
+HistoriaClinica "1" *-- "0..*" DetalleHistoria : contiene >
+Cita "1" <-- "0..1" DetalleHistoria : registra >
+Veterinario "1" <-- "0..*" DetalleHistoria : responsable >
+DetalleHistoria "1" *-- "0..*" Diagnostico : genera >
+Enfermedad "1" <-- "0..*" Diagnostico : identifica >
+Diagnostico "1" *-- "0..*" Tratamiento : indica >
+Tratamiento "1" *-- "0..*" Medicamento : incluye >
+
+' --- Vacunación
+Mascota "1" <-- "0..*" AplicacionVacuna : recibe >
+Vacuna "1" <-- "0..*" AplicacionVacuna : aplica >
+Veterinario "1" <-- "0..*" AplicacionVacuna : aplicada por >
+
+note bottom of Usuario
+  estado: ACTIVO | INACTIVO
+  Los usuarios no se borran, se desactivan.
+end note
+
+note bottom of Cita
+  estado: PROGRAMADA | CONFIRMADA |
+  EN_ATENCION | ATENDIDA | CANCELADA
+end note
+
+legend right
+  <<implementada>> = clase que ya existe en el paquete modelo
+  Sin estereotipo = clase del dominio por programar
+  Rombo negro = composición (la parte no existe sin el todo)
+end legend
+@enduml

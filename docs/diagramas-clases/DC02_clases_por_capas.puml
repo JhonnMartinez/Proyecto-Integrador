@@ -1,0 +1,248 @@
+@startuml DC02_clases_por_capas
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #2E7D32
+skinparam ClassBorderThickness 1.2
+skinparam ArrowColor #333333
+skinparam PackageBorderColor #9E9E9E
+skinparam PackageFontStyle bold
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #BDB76B
+skinparam TitleFontSize 15
+skinparam TitleFontStyle bold
+skinparam nodesep 30
+skinparam ranksep 60
+hide empty members
+left to right direction
+title DC-02 Diagrama de clases por capas – código actual de VetCare (co.edu.uniajc.vetcare)
+
+package "controlador (JavaFX)" as ctl {
+  class LoginController {
+    - txtUsuario : TextField
+    - txtPassword : PasswordField
+    - lblMensaje : Label
+    - onIngresar() : void
+  }
+  class MainController {
+    - lblUsuario : Label
+    - contenedor : StackPane
+    - initialize() : void
+    - mostrar(boton : Button, visible : boolean) : void
+    - onMenu(event : ActionEvent) : void
+    - onCatalogos() : void
+    - onCerrarSesion() : void
+  }
+  class EspecieController {
+    - tblEspecies : TableView<Especie>
+    - txtNombre : TextField
+    - initialize() : void
+    - onNuevo() : void
+    - onGuardar() : void
+    - onEliminar() : void
+  }
+  class RazaController {
+    - tblRazas : TableView<Raza>
+    - cmbEspecie : ComboBox<Especie>
+    - txtNombre : TextField
+    - initialize() : void
+    - onNuevo() : void
+    - onGuardar() : void
+    - onEliminar() : void
+  }
+  class VacunaController {
+    - tblVacunas : TableView<Vacuna>
+    - initialize() : void
+    - onNuevo() : void
+    - onGuardar() : void
+    - onEliminar() : void
+  }
+  class EnfermedadController {
+    - tblEnfermedades : TableView<Enfermedad>
+    - initialize() : void
+    - onNuevo() : void
+    - onGuardar() : void
+    - onEliminar() : void
+  }
+  class EspecialidadController {
+    - tblEspecialidades : TableView<Especialidad>
+    - initialize() : void
+    - onNuevo() : void
+    - onGuardar() : void
+    - onEliminar() : void
+  }
+}
+
+package "servicio (reglas de negocio)" as srv {
+  class AuthService {
+    + login(username : String, password : String) : Usuario
+    + logout() : void
+  }
+  class EspecieService {
+    + listar() : List<Especie>
+    + guardar(especie : Especie) : void
+    + eliminar(especie : Especie) : void
+  }
+  class RazaService {
+    + listar() : List<Raza>
+    + guardar(raza : Raza) : void
+    + eliminar(raza : Raza) : void
+  }
+  class VacunaService {
+    + listar() : List<Vacuna>
+    + guardar(vacuna : Vacuna) : void
+    + eliminar(vacuna : Vacuna) : void
+  }
+  class EnfermedadService {
+    + listar() : List<Enfermedad>
+    + guardar(enfermedad : Enfermedad) : void
+    + eliminar(enfermedad : Enfermedad) : void
+  }
+  class EspecialidadService {
+    + listar() : List<Especialidad>
+    + guardar(especialidad : Especialidad) : void
+    + eliminar(especialidad : Especialidad) : void
+  }
+  class Auditoria <<utilidad>> {
+    + {static} registrar(accion : String) : void
+  }
+  class ServicioException {
+    + ServicioException(mensaje : String)
+    + ServicioException(mensaje : String, causa : Throwable)
+  }
+}
+
+package "dao (acceso a Oracle)" as dao {
+  class UsuarioDAO {
+    + buscarPorUsername(username : String) : Optional<Usuario>
+    - mapear(rs : ResultSet) : Usuario
+  }
+  class BitacoraDAO {
+    + registrar(idUsuario : int, descripcion : String) : void
+  }
+  class EspecieDAO {
+    + listar() : List<Especie>
+    + buscarPorNombre(nombre : String) : Optional<Especie>
+    + insertar(especie : Especie) : void
+    + actualizar(especie : Especie) : void
+    + eliminar(idEspecie : int) : void
+  }
+  class RazaDAO {
+    + listar() : List<Raza>
+    + buscarPorNombre(nombre : String, idEspecie : int) : Optional<Raza>
+    + insertar(raza : Raza) : void
+    + actualizar(raza : Raza) : void
+    + eliminar(idRaza : int) : void
+  }
+  class VacunaDAO {
+    + listar() : List<Vacuna>
+    + buscarPorNombre(nombre : String) : Optional<Vacuna>
+    + insertar(vacuna : Vacuna) : void
+    + actualizar(vacuna : Vacuna) : void
+    + eliminar(idVacuna : int) : void
+  }
+  class EnfermedadDAO {
+    + listar() : List<Enfermedad>
+    + buscarPorNombre(nombre : String) : Optional<Enfermedad>
+    + insertar(enfermedad : Enfermedad) : void
+    + actualizar(enfermedad : Enfermedad) : void
+    + eliminar(idEnfermedad : int) : void
+  }
+  class EspecialidadDAO {
+    + listar() : List<Especialidad>
+    + buscarPorNombre(nombre : String) : Optional<Especialidad>
+    + insertar(especialidad : Especialidad) : void
+    + actualizar(especialidad : Especialidad) : void
+    + eliminar(idEspecialidad : int) : void
+  }
+}
+
+package "modelo" as mod {
+  class Rol
+  class Usuario
+  class Especie
+  class Raza
+  class Vacuna
+  class Enfermedad
+  class Especialidad
+}
+
+package "util" as utl {
+  class ConexionBD <<utilidad>> {
+    + {static} getConnection() : Connection
+  }
+  class PasswordUtil <<utilidad>> {
+    + {static} hash(password : String) : String
+    + {static} verificar(password : String, almacenado : String) : boolean
+  }
+  class Sesion <<utilidad>> {
+    - {static} usuarioActual : Usuario
+    + {static} iniciar(usuario : Usuario) : void
+    + {static} getUsuarioActual() : Usuario
+    + {static} haySesion() : boolean
+    + {static} cerrar() : void
+  }
+  class Navegacion <<utilidad>> {
+    + {static} setStage(stage : Stage) : void
+    + {static} mostrarLogin() : void
+    + {static} mostrarPrincipal() : void
+    + {static} cargarVista(fxml : String) : Parent
+  }
+}
+
+class VetCareApp {
+  + start(stage : Stage) : void
+  + stop() : void
+}
+class Application <<JavaFX>>
+Application <|-- VetCareApp
+VetCareApp ..> Navegacion
+VetCareApp ..> Sesion
+LoginController ..> Navegacion
+
+' --- controlador -> servicio
+LoginController --> AuthService
+MainController --> AuthService
+EspecieController --> EspecieService
+RazaController --> RazaService
+RazaController --> EspecieService
+VacunaController --> VacunaService
+EnfermedadController --> EnfermedadService
+EspecialidadController --> EspecialidadService
+MainController ..> Navegacion
+MainController ..> Sesion
+
+' --- servicio -> dao
+AuthService --> UsuarioDAO
+AuthService ..> PasswordUtil
+AuthService ..> Sesion
+AuthService --> BitacoraDAO
+EspecieService --> EspecieDAO
+EspecieService ..> Auditoria
+RazaService ..> Auditoria
+VacunaService ..> Auditoria
+EnfermedadService ..> Auditoria
+EspecialidadService ..> Auditoria
+RazaService --> RazaDAO
+VacunaService --> VacunaDAO
+EnfermedadService --> EnfermedadDAO
+EspecialidadService --> EspecialidadDAO
+Auditoria --> BitacoraDAO
+Auditoria ..> Sesion
+
+' --- dao -> util / modelo
+dao ..> ConexionBD : usa
+dao ..> mod : crea y lee
+
+' --- modelo
+Usuario --> "1" Rol
+Raza --> "1" Especie
+
+note right of srv
+  Los servicios validan los datos, convierten
+  SQLException en ServicioException y registran
+  cada acción en la bitácora mediante Auditoria.
+end note
+@enduml
