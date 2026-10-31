@@ -8,30 +8,42 @@ skinparam ClassBorderColor #2E7D32
 skinparam ClassBorderThickness 1.2
 skinparam ClassHeaderBackgroundColor #F1F8E9
 skinparam ArrowColor #333333
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #BDB76B
 skinparam TitleFontSize 15
 skinparam TitleFontStyle bold
 hide circle
 hide empty methods
 title Diagrama de clases – VetCare
 
-class Rol {
-  - idRol : int
-  - nombre : String
+interface Autenticable <<interface>> {
+  + iniciarSesion() : boolean
+  + cerrarSesion() : void
 }
 
-class Usuario {
+abstract class Usuario {
   - idUsuario : int
   - nombre : String
   - username : String
   - password : String
   - estado : String
   + iniciarSesion() : boolean
+  + cerrarSesion() : void
+}
+
+class Administrador {
+  + gestionarUsuarios() : void
+  + consultarBitacora() : void
+}
+
+class Recepcionista {
+  + registrarCliente() : void
+  + agendarCita() : void
 }
 
 class Veterinario {
-  - idVeterinario : int
-  - nombre : String
   - especialidad : String
+  + registrarAtencion() : void
 }
 
 class Cliente {
@@ -86,15 +98,40 @@ class Vacuna {
   - proximaDosis : LocalDate
 }
 
-Rol "1" -- "0..*" Usuario
-Usuario "1" -- "0..1" Veterinario
-Cliente "1" -- "0..*" Mascota : tiene >
-Mascota "1" -- "0..*" Cita
-Veterinario "1" -- "0..*" Cita : atiende >
+' Realización: Usuario implementa la interfaz Autenticable
+Autenticable <|.. Usuario
+
+' Herencia (generalización): los tres roles son tipos de Usuario
+Usuario <|-- Administrador
+Usuario <|-- Recepcionista
+Usuario <|-- Veterinario
+
+' Agregación: el cliente agrupa sus mascotas
+Cliente "1" o-- "0..*" Mascota : tiene >
+
+' Composición: las partes no existen sin el todo
 Mascota "1" *-- "1" HistoriaClinica
 HistoriaClinica "1" *-- "0..*" Atencion
-Cita "1" -- "0..1" Atencion
-Atencion "1" -- "0..*" Diagnostico
-Diagnostico "1" -- "0..*" Tratamiento
+Atencion "1" *-- "0..*" Diagnostico
+Diagnostico "1" *-- "0..*" Tratamiento
+
+' Asociación
+Mascota "1" -- "0..*" Cita : solicita >
+Veterinario "1" -- "0..*" Cita : atiende >
+Cita "1" -- "0..1" Atencion : genera >
 Mascota "1" -- "0..*" Vacuna : recibe >
+
+' Dependencia: usa la clase sin guardarla como atributo
+Recepcionista ..> Cliente : registra
+Recepcionista ..> Cita : agenda
+
+legend right
+  <b>Tipos de relación</b>
+  Asociación: línea continua
+  Agregación: rombo vacío
+  Composición: rombo relleno
+  Herencia: flecha con triángulo vacío
+  Realización: línea punteada con triángulo vacío
+  Dependencia: línea punteada con flecha abierta
+end legend
 @enduml
