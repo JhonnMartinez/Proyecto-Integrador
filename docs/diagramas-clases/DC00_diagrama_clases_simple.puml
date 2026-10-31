@@ -1,0 +1,100 @@
+@startuml DC00_diagrama_clases_simple
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #2E7D32
+skinparam ClassBorderThickness 1.2
+skinparam ClassHeaderBackgroundColor #F1F8E9
+skinparam ArrowColor #333333
+skinparam TitleFontSize 15
+skinparam TitleFontStyle bold
+hide circle
+hide empty methods
+title Diagrama de clases – VetCare
+
+class Rol {
+  - idRol : int
+  - nombre : String
+}
+
+class Usuario {
+  - idUsuario : int
+  - nombre : String
+  - username : String
+  - password : String
+  - estado : String
+  + iniciarSesion() : boolean
+}
+
+class Veterinario {
+  - idVeterinario : int
+  - nombre : String
+  - especialidad : String
+}
+
+class Cliente {
+  - idCliente : int
+  - documento : long
+  - nombre : String
+  - telefono : long
+}
+
+class Mascota {
+  - idMascota : int
+  - nombre : String
+  - especie : String
+  - raza : String
+  - fechaNacimiento : LocalDate
+}
+
+class Cita {
+  - idCita : int
+  - fechaHora : LocalDateTime
+  - motivo : String
+  - estado : String
+}
+
+class HistoriaClinica {
+  - idHistoria : int
+  - fechaInicio : LocalDate
+}
+
+class Atencion {
+  - idAtencion : int
+  - fecha : LocalDate
+  - observaciones : String
+}
+
+class Diagnostico {
+  - idDiagnostico : int
+  - enfermedad : String
+  - descripcion : String
+}
+
+class Tratamiento {
+  - idTratamiento : int
+  - descripcion : String
+  - medicamentos : String
+}
+
+class Vacuna {
+  - idVacuna : int
+  - nombre : String
+  - fechaAplicacion : LocalDate
+  - proximaDosis : LocalDate
+}
+
+Rol "1" -- "0..*" Usuario
+Usuario "1" -- "0..1" Veterinario
+Cliente "1" -- "0..*" Mascota : tiene >
+Mascota "1" -- "0..*" Cita
+Veterinario "1" -- "0..*" Cita : atiende >
+Mascota "1" *-- "1" HistoriaClinica
+HistoriaClinica "1" *-- "0..*" Atencion
+Cita "1" -- "0..1" Atencion
+Atencion "1" -- "0..*" Diagnostico
+Diagnostico "1" -- "0..*" Tratamiento
+Mascota "1" -- "0..*" Vacuna : recibe >
+@enduml
