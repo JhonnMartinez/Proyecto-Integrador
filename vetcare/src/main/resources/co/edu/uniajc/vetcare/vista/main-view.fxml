@@ -35,7 +35,7 @@
                 <Insets top="15" right="15" bottom="15" left="15"/>
             </padding>
             <Label text="MENÚ" style="-fx-font-weight: bold; -fx-text-fill: #555555;"/>
-            <Button fx:id="btnClientes" text="Clientes" maxWidth="Infinity" onAction="#onMenu"/>
+            <Button fx:id="btnClientes" text="Clientes" maxWidth="Infinity" onAction="#onClientes"/>
             <Button fx:id="btnMascotas" text="Mascotas" maxWidth="Infinity" onAction="#onMenu"/>
             <Button fx:id="btnCitas" text="Citas" maxWidth="Infinity" onAction="#onMenu"/>
             <Button fx:id="btnHistorias" text="Historias clínicas" maxWidth="Infinity" onAction="#onMenu"/>

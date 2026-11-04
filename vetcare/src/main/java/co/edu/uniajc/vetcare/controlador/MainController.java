@@ -92,7 +92,10 @@ public class MainController {
     private void onUsuarios() {
         contenedor.getChildren().setAll(Navegacion.cargarVista("usuarios-view.fxml"));
     }
-
+    @FXML
+    private void onClientes() {
+        contenedor.getChildren().setAll(Navegacion.cargarVista("clientes-view.fxml"));
+    }
     @FXML
     private void onCerrarSesion() {
         try {
