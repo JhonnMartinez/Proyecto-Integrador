@@ -42,7 +42,7 @@
             <Button fx:id="btnVacunas" text="Vacunas" maxWidth="Infinity" onAction="#onMenu"/>
             <Button fx:id="btnVeterinarios" text="Veterinarios" maxWidth="Infinity" onAction="#onMenu"/>
             <Button fx:id="btnCatalogos" text="Catálogos" maxWidth="Infinity" onAction="#onCatalogos"/>
-            <Button fx:id="btnUsuarios" text="Usuarios" maxWidth="Infinity" onAction="#onMenu"/>
+            <Button fx:id="btnUsuarios" text="Usuarios" maxWidth="Infinity" onAction="#onUsuarios"/>
             <Button fx:id="btnBitacora" text="Bitácora" maxWidth="Infinity" onAction="#onMenu"/>
         </VBox>
     </left>
