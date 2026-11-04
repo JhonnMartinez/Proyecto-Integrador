@@ -22,7 +22,18 @@ public class ClienteService {
             throw new ServicioException("No fue posible consultar los clientes", e);
         }
     }
-
+    /** Busca un cliente por su documento (escrito como texto en la pantalla). */
+    public Optional<Cliente> buscarPorDocumento(String documento) throws ServicioException {
+        String texto = documento == null ? "" : documento.trim();
+        if (!texto.matches("\\d{1,15}")) {
+            throw new ServicioException("Escriba el documento solo con números, sin puntos ni espacios");
+        }
+        try {
+            return clienteDAO.buscarPorDocumento(Long.parseLong(texto));
+        } catch (SQLException e) {
+            throw new ServicioException("No fue posible buscar el cliente", e);
+        }
+    }
     /**
      * Registra o modifica un cliente. El documento y el teléfono llegan como texto
      * desde la pantalla y aquí se validan y convierten a número.

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="co.edu.uniajc.vetcare.controlador.MascotaController"
+      spacing="15">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Mascotas" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <!-- Arriba: buscar el cliente dueño -->
+    <HBox spacing="10" alignment="CENTER_LEFT"
+          style="-fx-background-color: #f1f8e9; -fx-background-radius: 6; -fx-padding: 10;">
+        <Label text="Documento del cliente:"/>
+        <TextField fx:id="txtDocumento" promptText="Ej: 1144123456" prefWidth="160"
+                   onAction="#onBuscarCliente"/>
+        <Button text="Buscar" onAction="#onBuscarCliente"/>
+        <Label fx:id="lblCliente" text="Ningún cliente seleccionado" style="-fx-font-weight: bold;"/>
+    </HBox>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Izquierda: mascotas del cliente -->
+        <TableView fx:id="tblMascotas" HBox.hgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="100"/>
+                <TableColumn fx:id="colEspecie" text="Especie" prefWidth="80"/>
+                <TableColumn fx:id="colRaza" text="Raza" prefWidth="100"/>
+                <TableColumn fx:id="colSexo" text="Sexo" prefWidth="70"/>
+                <TableColumn fx:id="colEdad" text="Edad" prefWidth="50"/>
+                <TableColumn fx:id="colEstado" text="Estado de salud" prefWidth="130"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+            </columnResizePolicy>
+            <placeholder>
+                <Label text="Busque un cliente para ver sus mascotas"/>
+            </placeholder>
+        </TableView>
+
+        <!-- Derecha: formulario -->
+        <VBox spacing="6" prefWidth="280" minWidth="280">
+            <Label text="Datos de la mascota" style="-fx-font-weight: bold;"/>
+
+            <Label text="Nombre *"/>
+            <TextField fx:id="txtNombre"/>
+
+            <Label text="Sexo *"/>
+            <ComboBox fx:id="cmbSexo" promptText="Seleccione" maxWidth="Infinity"/>
+
+            <Label text="Fecha de nacimiento *"/>
+            <DatePicker fx:id="dpFechaNacimiento" maxWidth="Infinity" promptText="dd/mm/aaaa"/>
+
+            <Label text="Especie *"/>
+            <ComboBox fx:id="cmbEspecie" promptText="Seleccione la especie" maxWidth="Infinity"/>
+
+            <Label text="Raza *"/>
+            <ComboBox fx:id="cmbRaza" promptText="Primero elija la especie" maxWidth="Infinity"/>
+
+            <Label text="Estado de salud *"/>
+            <TextArea fx:id="txtEstadoSalud" promptText="Ej: Sano, vacunas al día"
+                      wrapText="true" prefRowCount="3"/>
+
+            <HBox spacing="8">
+                <Button text="Nuevo" onAction="#onNuevo"/>
+                <Button fx:id="btnGuardar" text="Guardar" defaultButton="true" onAction="#onGuardar"
+                        style="-fx-background-color: #2e7d32; -fx-text-fill: white;"/>
+            </HBox>
+
+            <Label fx:id="lblMensaje" wrapText="true" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+</VBox>

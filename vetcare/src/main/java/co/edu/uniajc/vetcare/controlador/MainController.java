@@ -97,6 +97,10 @@ public class MainController {
         contenedor.getChildren().setAll(Navegacion.cargarVista("clientes-view.fxml"));
     }
     @FXML
+    private void onMascotas() {
+        contenedor.getChildren().setAll(Navegacion.cargarVista("mascotas-view.fxml"));
+    }
+    @FXML
     private void onCerrarSesion() {
         try {
             authService.logout();
