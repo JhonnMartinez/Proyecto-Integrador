@@ -89,6 +89,10 @@ public class MainController {
         contenedor.getChildren().setAll(Navegacion.cargarVista("catalogos-view.fxml"));
     }
     @FXML
+    private void onVeterinarios() {
+        contenedor.getChildren().setAll(Navegacion.cargarVista("veterinarios-view.fxml"));
+    }
+    @FXML
     private void onUsuarios() {
         contenedor.getChildren().setAll(Navegacion.cargarVista("usuarios-view.fxml"));
     }
