@@ -6,11 +6,12 @@ import co.edu.uniajc.vetcare.util.Navegacion;
 import co.edu.uniajc.vetcare.util.Sesion;
 import javafx.application.Application;
 import javafx.stage.Stage;
-
+import java.util.Locale;
 public class VetCareApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        Locale.setDefault(Locale.of("es", "CO"));
         Navegacion.setStage(stage);
         Navegacion.mostrarLogin();
     }
