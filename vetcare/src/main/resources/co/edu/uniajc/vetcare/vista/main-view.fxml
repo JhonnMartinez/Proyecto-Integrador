@@ -37,7 +37,7 @@
             <Label text="MENÚ" style="-fx-font-weight: bold; -fx-text-fill: #555555;"/>
             <Button fx:id="btnClientes" text="Clientes" maxWidth="Infinity" onAction="#onClientes"/>
             <Button fx:id="btnMascotas" text="Mascotas" maxWidth="Infinity" onAction="#onMascotas"/>
-            <Button fx:id="btnCitas" text="Citas" maxWidth="Infinity" onAction="#onMenu"/>
+            <Button fx:id="btnCitas" text="Citas" maxWidth="Infinity" onAction="#onCitas"/>
             <Button fx:id="btnHistorias" text="Historias clínicas" maxWidth="Infinity" onAction="#onMenu"/>
             <Button fx:id="btnVacunas" text="Vacunas" maxWidth="Infinity" onAction="#onMenu"/>
             <Button fx:id="btnVeterinarios" text="Veterinarios" maxWidth="Infinity" onAction="#onVeterinarios"/>

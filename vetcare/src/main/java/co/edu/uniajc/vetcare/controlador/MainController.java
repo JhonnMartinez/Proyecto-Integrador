@@ -105,6 +105,14 @@ public class MainController {
         contenedor.getChildren().setAll(Navegacion.cargarVista("mascotas-view.fxml"));
     }
     @FXML
+    private void onCitas(ActionEvent event) {
+        if (Sesion.getUsuarioActual().tieneRol(Rol.RECEPCIONISTA)) {
+            contenedor.getChildren().setAll(Navegacion.cargarVista("citas-view.fxml"));
+        } else {
+            onMenu(event);
+        }
+    }
+    @FXML
     private void onCerrarSesion() {
         try {
             authService.logout();
