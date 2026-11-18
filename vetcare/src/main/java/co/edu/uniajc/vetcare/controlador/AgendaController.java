@@ -1,21 +1,28 @@
 package co.edu.uniajc.vetcare.controlador;
 
+import co.edu.uniajc.vetcare.VetCareApp;
 import co.edu.uniajc.vetcare.modelo.Cita;
 import co.edu.uniajc.vetcare.modelo.Veterinario;
 import co.edu.uniajc.vetcare.servicio.AtencionService;
 import co.edu.uniajc.vetcare.servicio.CitaService;
 import co.edu.uniajc.vetcare.servicio.ServicioException;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 public class AgendaController {
 
@@ -61,6 +68,9 @@ public class AgendaController {
 
     @FXML
     private Button btnGuardar;
+
+    @FXML
+    private Button btnDiagnostico;
 
     @FXML
     private Label lblMensaje;
@@ -119,6 +129,7 @@ public class AgendaController {
             lblDetalleCita.setText("");
             txtObservaciones.setDisable(true);
             btnGuardar.setDisable(true);
+            btnDiagnostico.setDisable(true);
             return;
         }
         lblCita.setText(cita.getMascota().getNombre() + " · " + cita.getFechaHora().format(FORMATO_FECHA)
@@ -131,9 +142,12 @@ public class AgendaController {
         boolean atendible = atencionService.sePuedeAtender(cita);
         txtObservaciones.setDisable(!atendible);
         btnGuardar.setDisable(!atendible);
+        btnDiagnostico.setDisable(!Cita.ATENDIDA.equals(cita.getEstado()));
         if (!atendible) {
             lblMensaje.setStyle("-fx-text-fill: #777777;");
-            lblMensaje.setText("Esta cita ya fue atendida o cancelada.");
+            lblMensaje.setText(Cita.ATENDIDA.equals(cita.getEstado())
+                    ? "Cita atendida. Puede registrar su diagnóstico y tratamiento."
+                    : "Esta cita fue cancelada.");
         }
     }
 
@@ -148,6 +162,33 @@ public class AgendaController {
                     + ". La cita pasó a ATENDIDA.");
         } catch (ServicioException e) {
             mostrarError(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onDiagnostico() {
+        Cita cita = tblCitas.getSelectionModel().getSelectedItem();
+        if (cita == null) {
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(VetCareApp.class.getResource("vista/diagnostico-view.fxml"));
+            Parent vista = loader.load();
+            DiagnosticoController controlador = loader.getController();
+            controlador.iniciar(cita, veterinario);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Diagnóstico y tratamiento - " + cita.getMascota().getNombre());
+            ventana.initOwner(tblCitas.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.setScene(new Scene(vista));
+            ventana.showAndWait();
+
+            if (controlador.isGuardado()) {
+                mostrarExito("Diagnóstico y tratamiento de " + cita.getMascota().getNombre() + " guardados.");
+            }
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir la ventana de diagnóstico");
         }
     }
 

@@ -57,8 +57,11 @@
                       promptText="Ej: Rascado frecuente del oído derecho con secreción. Temperatura normal."/>
             <Label fx:id="lblContador" style="-fx-text-fill: #777777;"/>
 
-            <Button fx:id="btnGuardar" text="Guardar atención" defaultButton="true" onAction="#onGuardar"
-                    style="-fx-background-color: #2e7d32; -fx-text-fill: white;"/>
+            <HBox spacing="8">
+                <Button fx:id="btnGuardar" text="Guardar atención" defaultButton="true" onAction="#onGuardar"
+                        style="-fx-background-color: #2e7d32; -fx-text-fill: white;"/>
+                <Button fx:id="btnDiagnostico" text="Diagnóstico y tratamiento" onAction="#onDiagnostico"/>
+            </HBox>
 
             <Label fx:id="lblMensaje" wrapText="true" maxWidth="Infinity"/>
         </VBox>
