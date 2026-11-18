@@ -65,6 +65,9 @@ public class MainController {
         mostrar(btnClientes, recepcionista);
         mostrar(btnMascotas, recepcionista);
         mostrar(btnCitas, recepcionista || veterinario);
+        if (veterinario) {
+            btnCitas.setText("Mi agenda");
+        }
         mostrar(btnHistorias, veterinario);
         mostrar(btnVacunas, veterinario);
         mostrar(btnVeterinarios, admin);
@@ -108,6 +111,8 @@ public class MainController {
     private void onCitas(ActionEvent event) {
         if (Sesion.getUsuarioActual().tieneRol(Rol.RECEPCIONISTA)) {
             contenedor.getChildren().setAll(Navegacion.cargarVista("citas-view.fxml"));
+        } else if (Sesion.getUsuarioActual().tieneRol(Rol.VETERINARIO)) {
+            contenedor.getChildren().setAll(Navegacion.cargarVista("agenda-view.fxml"));
         } else {
             onMenu(event);
         }
