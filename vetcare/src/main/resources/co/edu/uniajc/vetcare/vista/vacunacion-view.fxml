@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="co.edu.uniajc.vetcare.controlador.VacunacionController"
+      spacing="15">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Vacunas" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <!-- Arriba: buscar la mascota por el documento del dueño -->
+    <HBox spacing="10" alignment="CENTER_LEFT"
+          style="-fx-background-color: #f1f8e9; -fx-background-radius: 6; -fx-padding: 10;">
+        <Label text="Documento del dueño:"/>
+        <TextField fx:id="txtDocumento" promptText="Ej: 1144123456" prefWidth="140"
+                   onAction="#onBuscarCliente"/>
+        <Button text="Buscar" minWidth="-Infinity" onAction="#onBuscarCliente"/>
+        <Label text="Mascota:"/>
+        <ComboBox fx:id="cmbMascota" promptText="Primero busque al dueño" prefWidth="200"/>
+    </HBox>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Izquierda: carné de vacunación -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" minWidth="0">
+            <Label fx:id="lblCarne" text="Carné de vacunación" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="tblCarne" VBox.vgrow="ALWAYS" minWidth="0">
+                <columns>
+                    <TableColumn fx:id="colVacuna" text="Vacuna" prefWidth="90"/>
+                    <TableColumn fx:id="colAplicada" text="Aplicada" prefWidth="80"/>
+                    <TableColumn fx:id="colProxima" text="Próxima dosis" prefWidth="110"/>
+                    <TableColumn fx:id="colVeterinario" text="Aplicada por" prefWidth="110"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                </columnResizePolicy>
+                <placeholder>
+                    <Label text="Sin vacunas registradas"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+
+        <!-- Derecha: registrar vacuna -->
+        <VBox spacing="10" prefWidth="310" minWidth="310">
+            <Label text="Registrar vacuna" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="8" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="105" prefWidth="105"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Vacuna *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbVacuna" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Aplicación *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dpAplicacion" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Próxima dosis *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dpProxima" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Label text="Una mascota puede recibir la misma vacuna varias veces (refuerzos)."
+                   wrapText="true" style="-fx-text-fill: #777777;"/>
+            <HBox spacing="8">
+                <Button text="Nuevo" onAction="#onNuevo"/>
+                <Button fx:id="btnGuardar" text="Guardar vacuna" defaultButton="true" onAction="#onGuardar"
+                        style="-fx-background-color: #2e7d32; -fx-text-fill: white;"/>
+            </HBox>
+            <Label fx:id="lblMensaje" wrapText="true" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+</VBox>
