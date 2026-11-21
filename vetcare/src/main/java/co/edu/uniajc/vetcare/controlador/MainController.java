@@ -122,6 +122,10 @@ public class MainController {
         contenedor.getChildren().setAll(Navegacion.cargarVista("vacunacion-view.fxml"));
     }
     @FXML
+    private void onBitacora() {
+        contenedor.getChildren().setAll(Navegacion.cargarVista("bitacora-view.fxml"));
+    }
+    @FXML
     private void onCerrarSesion() {
         try {
             authService.logout();
