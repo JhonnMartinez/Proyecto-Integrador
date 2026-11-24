@@ -1,7 +1,8 @@
 package co.edu.uniajc.vetcare.modelo;
 
 import java.time.LocalDateTime;
-
+import java.util.ArrayList;
+import java.util.List;
 /** Una atención registrada en la historia clínica de una mascota (tabla tdetalle_historia). */
 public class DetalleHistoria {
 
@@ -10,6 +11,7 @@ public class DetalleHistoria {
     private String descripcion;
     private Cita cita;
     private Veterinario veterinario;
+    private List<Diagnostico> diagnosticos = new ArrayList<>();
 
     public DetalleHistoria() {
     }
@@ -52,5 +54,13 @@ public class DetalleHistoria {
 
     public void setVeterinario(Veterinario veterinario) {
         this.veterinario = veterinario;
+    }
+
+    public List<Diagnostico> getDiagnosticos() {
+        return diagnosticos;
+    }
+
+    public void setDiagnosticos(List<Diagnostico> diagnosticos) {
+        this.diagnosticos = diagnosticos;
     }
 }

@@ -118,6 +118,10 @@ public class MainController {
         }
     }
     @FXML
+    private void onHistorias() {
+        contenedor.getChildren().setAll(Navegacion.cargarVista("historias-view.fxml"));
+    }
+    @FXML
     private void onVacunas() {
         contenedor.getChildren().setAll(Navegacion.cargarVista("vacunacion-view.fxml"));
     }
