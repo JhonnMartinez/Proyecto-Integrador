@@ -2,21 +2,43 @@ package co.edu.uniajc.vetcare.util;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Properties;
 
 public final class ConexionBD {
 
+    private static final String ARCHIVO = "db.properties";
     private static final Properties PROPS = cargarPropiedades();
 
     private ConexionBD() {
     }
 
+    /**
+     * Busca la configuración primero afuera del programa, para poder cambiar el servidor
+     * sin volver a compilar, y si no la encuentra usa la que viene dentro (src/main/resources):
+     *   1. junto al VetCare.exe (versión portátil)
+     *   2. en la carpeta VetCare del usuario, por ejemplo C:\Users\Ana\VetCare (versión instalada)
+     *   3. la de src/main/resources (al ejecutar desde IntelliJ)
+     */
     private static Properties cargarPropiedades() {
         Properties props = new Properties();
-        try (InputStream in = ConexionBD.class.getResourceAsStream("/db.properties")) {
+        for (Path archivo : archivosExternos()) {
+            if (Files.isRegularFile(archivo)) {
+                try (InputStream in = Files.newInputStream(archivo)) {
+                    props.load(in);
+                    return props;
+                } catch (IOException e) {
+                    throw new IllegalStateException("Error leyendo " + archivo, e);
+                }
+            }
+        }
+        try (InputStream in = ConexionBD.class.getResourceAsStream("/" + ARCHIVO)) {
             if (in == null) {
                 throw new IllegalStateException("No se encontró db.properties en src/main/resources");
             }
@@ -25,6 +47,17 @@ public final class ConexionBD {
             throw new IllegalStateException("Error leyendo db.properties", e);
         }
         return props;
+    }
+
+    private static List<Path> archivosExternos() {
+        List<Path> rutas = new ArrayList<>();
+        // jpackage pone en esta propiedad la ruta del VetCare.exe que se está ejecutando
+        String ejecutable = System.getProperty("jpackage.app-path");
+        if (ejecutable != null) {
+            rutas.add(Path.of(ejecutable).getParent().resolve(ARCHIVO));
+        }
+        rutas.add(Path.of(System.getProperty("user.home"), "VetCare", ARCHIVO));
+        return rutas;
     }
 
     public static Connection getConnection() throws SQLException {
