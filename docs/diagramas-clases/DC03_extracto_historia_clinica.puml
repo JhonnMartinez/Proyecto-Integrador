@@ -1,0 +1,75 @@
+@startuml DC03_extracto_historia_clinica
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam dpi 170
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #663366
+  HeaderBackgroundColor #F6F1F7
+  ArrowColor #555555
+}
+skinparam nodesep 90
+skinparam ranksep 70
+hide circle
+hide empty methods
+class Cliente {
+  - idCliente : int
+  - numDocumento : long
+  - nombre : String
+  + getNombreCompleto() : String
+}
+class Mascota {
+  - idMascota : int
+  - nombre : String
+  - sexo : String
+  - fechaNacimiento : LocalDate
+  + getEdad() : int
+}
+class Raza {
+  - idRaza : int
+  - nombre : String
+}
+class Especie {
+  - idEspecie : int
+  - nombre : String
+}
+class HistoriaClinica {
+  - idHistoria : int
+  - fechaInicio : LocalDate
+  - fechaUltimaAtencion : LocalDate
+  - detalles : List<DetalleHistoria>
+}
+class DetalleHistoria {
+  - idDetalle : int
+  - fecha : LocalDateTime
+  - descripcion : String
+  - diagnosticos : List<Diagnostico>
+}
+class Diagnostico {
+  - idDiagnostico : int
+  - descripcion : String
+}
+class Tratamiento {
+  - fechaInicio : LocalDate
+  - fechaFin : LocalDate
+  - medicamentos : List<Medicamento>
+}
+class Medicamento {
+  - nombre : String
+  - dosis : String
+}
+class Enfermedad {
+  - nombre : String
+}
+Cliente "1" o-right- "0..*" Mascota : dueño de >
+Mascota "0..*" -right-> "1" Raza
+Raza "0..*" -down-> "1" Especie
+Mascota "1" *-down- "1" HistoriaClinica
+HistoriaClinica "1" *-right- "0..*" DetalleHistoria
+DetalleHistoria "1" *-down- "0..*" Diagnostico
+Diagnostico "0..*" -right-> "1" Enfermedad
+Diagnostico "1" *-left- "0..1" Tratamiento
+Tratamiento "1" *-down- "0..*" Medicamento
+@enduml

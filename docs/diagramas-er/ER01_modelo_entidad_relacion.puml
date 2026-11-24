@@ -1,0 +1,140 @@
+@startuml ER01_modelo_entidad_relacion
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam dpi 170
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #663366
+  HeaderBackgroundColor #F6F1F7
+  ArrowColor #555555
+}
+hide circle
+hide methods
+left to right direction
+entity "cita" as cita {
+  <b>id_cita</b> <<PK>>
+  id_mascota <<FK>>
+  id_veteri <<FK>>
+  fecha_cita
+  estado
+}
+entity "Cliente" as cliente {
+  <b>id_cliente</b> <<PK>>
+  num_documento <<UQ>>
+  nombre_cliente
+}
+entity "espec_veterinario" as espec_veterinario {
+  <b>idespec_veteri</b> <<PK>>
+  nom_especialidad
+}
+entity "tbitacora" as tbitacora {
+  <b>idbitacora</b> <<PK>>
+  iduser <<FK>>
+  fecha_accion
+  descaccion
+}
+entity "tdetalle_historia" as tdetalle_historia {
+  <b>id_detahistoria</b> <<PK>>
+  id_histoclinica <<FK>>
+  id_veteri <<FK>>
+  id_cita <<FK>>
+  fechadeta_historia
+}
+entity "tdiagnostico" as tdiagnostico {
+  <b>id_diagnostico</b> <<PK>>
+  id_detahistoria <<FK>>
+  id_enfermedad <<FK>>
+  descr_diagnos
+}
+entity "tenfermedad" as tenfermedad {
+  <b>id_enfermedad</b> <<PK>>
+  nom_enfermedad
+}
+entity "tespecie" as tespecie {
+  <b>id_especie</b> <<PK>>
+  nom_especie
+}
+entity "thistoria_clinica" as thistoria_clinica {
+  <b>id_histoclinica</b> <<PK>>
+  id_mascota <<FK>>
+  fecha_inicio
+  fecha_ultimo
+}
+entity "tmascota" as tmascota {
+  <b>id_mascota</b> <<PK>>
+  id_cliente <<FK>>
+  id_raza <<FK>>
+  nom_mascota
+  sexo_mascota
+}
+entity "tMascota_vacuna" as tmascota_vacuna {
+  <b>id_mascota_vacuna</b> <<PK>>
+  id_mascota <<FK>>
+  id_vacuna <<FK>>
+  id_veteri <<FK>>
+  fecha_aplicacion
+  proxima_dosis
+}
+entity "tmedicamento" as tmedicamento {
+  <b>id_medicamento</b> <<PK>>
+  id_tratamiento <<FK>>
+  nom_medicamento
+  dosis
+}
+entity "tratamiento" as tratamiento {
+  <b>id_tratamiento</b> <<PK>>
+  id_diagnostico <<FK>>
+  fechainicio_trata
+  fechafin_trata
+}
+entity "traza" as traza {
+  <b>id_raza</b> <<PK>>
+  id_especie <<FK>>
+  nom_raza
+}
+entity "tRol" as trol {
+  <b>idrol</b> <<PK>>
+  nomrol
+}
+entity "Tuser" as tuser {
+  <b>iduser</b> <<PK>>
+  idrol <<FK>>
+  username <<UQ>>
+  estado
+}
+entity "tveterinario" as tveterinario {
+  <b>id_veteri</b> <<PK>>
+  idespec_veteri <<FK>>
+  iduser <<FK>>
+  nom_veteri
+  apell_veteri
+}
+entity "Vacuna" as vacuna {
+  <b>id_vacuna</b> <<PK>>
+  nom_vacuna
+}
+tuser |o--o| tveterinario
+tmascota ||--o{ cita
+espec_veterinario ||--o{ tveterinario
+tveterinario ||--o{ tmascota_vacuna
+tveterinario ||--o{ cita
+trol ||--o{ tuser
+tespecie ||--o{ traza
+tenfermedad ||--o{ tdiagnostico
+thistoria_clinica ||--o{ tdetalle_historia
+vacuna ||--o{ tmascota_vacuna
+tratamiento ||--o{ tmedicamento
+tuser ||--o{ tbitacora
+tdetalle_historia ||--o{ tdiagnostico
+cita ||--o{ tdetalle_historia
+tdiagnostico ||--o{ tratamiento
+cliente ||--o{ tmascota
+tmascota ||--o{ tmascota_vacuna
+tveterinario ||--o{ tdetalle_historia
+tmascota ||--|| thistoria_clinica
+traza ||--o{ tmascota
+@enduml

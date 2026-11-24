@@ -1,0 +1,56 @@
+@startuml CU01_casos_de_uso
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam dpi 170
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #F6F1F7
+  BorderColor #663366
+  ArrowColor #555555
+}
+skinparam actor {
+  BorderColor #663366
+  BackgroundColor #FFFFFF
+}
+skinparam packageStyle rectangle
+left to right direction
+actor "Administrador" as A
+actor "Recepcionista" as R
+actor "Veterinario" as V
+rectangle "VetCare" {
+  usecase "Iniciar sesión\n(RF-001)" as UC1
+  usecase "Gestionar usuarios\n(RF-002)" as UC2
+  usecase "Gestionar veterinarios\ny catálogos" as UC10
+  usecase "Consultar bitácora\n(RF-009)" as UC9
+  usecase "Registrar cliente\n(RF-003)" as UC3
+  usecase "Registrar mascota\n(RF-004)" as UC4
+  usecase "Abrir historia clínica" as UC4b
+  usecase "Agendar cita\n(RF-005)" as UC5
+  usecase "Confirmar / cancelar cita" as UC5b
+  usecase "Registrar atención\n(RF-006)" as UC6
+  usecase "Registrar diagnóstico\ny tratamiento (RF-007)" as UC7
+  usecase "Registrar vacuna\n(RF-008)" as UC8
+  usecase "Consultar historia clínica" as UC11
+  usecase "Registrar en bitácora" as UCB
+}
+A --> UC1
+A --> UC2
+A --> UC10
+A --> UC9
+R --> UC1
+R --> UC3
+R --> UC4
+R --> UC5
+R --> UC5b
+V --> UC1
+V --> UC6
+V --> UC8
+V --> UC11
+UC4 ..> UC4b : <<include>>
+UC5b ..> UC5 : <<extend>>
+UC7 ..> UC6 : <<extend>>
+UC2 ..> UCB : <<include>>
+UC5 ..> UCB : <<include>>
+UC6 ..> UCB : <<include>>
+@enduml
