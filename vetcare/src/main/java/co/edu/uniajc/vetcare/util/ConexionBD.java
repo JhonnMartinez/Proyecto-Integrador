@@ -14,6 +14,7 @@ import java.util.Properties;
 public final class ConexionBD {
 
     private static final String ARCHIVO = "db.properties";
+    private static String origen = "src/main/resources (dentro del programa)";
     private static final Properties PROPS = cargarPropiedades();
 
     private ConexionBD() {
@@ -32,6 +33,7 @@ public final class ConexionBD {
             if (Files.isRegularFile(archivo)) {
                 try (InputStream in = Files.newInputStream(archivo)) {
                     props.load(in);
+                    origen = archivo.toString();
                     return props;
                 } catch (IOException e) {
                     throw new IllegalStateException("Error leyendo " + archivo, e);
@@ -58,6 +60,18 @@ public final class ConexionBD {
         }
         rutas.add(Path.of(System.getProperty("user.home"), "VetCare", ARCHIVO));
         return rutas;
+    }
+
+    /** Servidor al que se intenta conectar, por ejemplo "localhost:1521/FREEPDB1". */
+    public static String getServidor() {
+        String url = PROPS.getProperty("db.url", "");
+        int arroba = url.lastIndexOf('@');
+        return arroba >= 0 ? url.substring(arroba + 1) : url;
+    }
+
+    /** Archivo db.properties del que se leyó la configuración. */
+    public static String getOrigen() {
+        return origen;
     }
 
     public static Connection getConnection() throws SQLException {
